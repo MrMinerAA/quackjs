@@ -45,6 +45,10 @@ jobs:
           node scripts/player-oracle.mjs
       - name: JVM, Android-host and Linux tests (no corpus download)
         run: ./gradlew --no-daemon --max-workers=2 jvmTest testAndroidHostTest linuxX64Test --console=plain
+      - name: Verify fork Maven publication
+        run: |
+          ./gradlew --no-daemon --max-workers=2 publishToMavenLocal -PVERSION_NAME=0.1.4 --console=plain
+          test -f "$HOME/.m2/repository/com/github/MrMinerAA/quackjs/quackjs/0.1.4/quackjs-0.1.4.module"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

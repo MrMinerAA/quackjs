@@ -394,11 +394,11 @@ bytecode without JS/JNI payloads:
 ```sh
 ./gradlew publishToMavenLocal -PVERSION_NAME=0.1.4
 python3 scripts/verify-publication.py \
-  "$HOME/.m2/repository/com/github/MetrolistGroup/quackjs" 0.1.4
+  "$HOME/.m2/repository/com/github/MrMinerAA/quackjs" 0.1.4
 ```
 
 JitPack runs the checked-in `jitpack.yml` and uses its tag/commit as
-`-PVERSION_NAME`. Use `com.github.MetrolistGroup.quackjs:quackjs:<version>` for the
+`-PVERSION_NAME`. Use `com.github.MrMinerAA.quackjs:quackjs:<version>` for the
 KMP root, not the repository's aggregate POM. To verify downloaded artifacts,
 pass their Maven group directory and version to the same checker. Sources and
 LICENSE are attached as `-sources.jar` for every publication. Source variants are

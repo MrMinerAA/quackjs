@@ -2,7 +2,7 @@
 
 Kotlin-only YouTube player signature deciphering and `n` transforms. Common
 Kotlin and stdlib only: no QuickJS, JNI, WebView, network client, or JS engine.
-Source: [MetrolistGroup/quackjs](https://github.com/MetrolistGroup/quackjs).
+Silverwave-maintained fork of [MetrolistGroup/quackjs](https://github.com/MetrolistGroup/quackjs).
 
 ## Install with JitPack
 
@@ -12,8 +12,10 @@ dependencyResolutionManagement {
     repositories { maven("https://jitpack.io") }
 }
 // KMP commonMain dependencies:
-implementation("com.github.MetrolistGroup.quackjs:quackjs:0.1.4")
+implementation("com.github.MrMinerAA.quackjs:quackjs:<commit-sha>")
 ```
+
+Replace `<commit-sha>` with a full commit ID from this fork.
 
 Targets: Android (min SDK 23), JVM (Java 17), Linux x64, iOS arm64 and iOS simulator
 arm64. See [InnerTubeX migration](docs/integration.md) for consumer guidance.

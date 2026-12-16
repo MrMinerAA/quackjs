@@ -1,7 +1,7 @@
 # InnerTubeX migration
 
 Replace InnerTubeX's player cipher backend with the external
-[QuackJS](https://github.com/MetrolistGroup/quackjs) KMP dependency. This is migration
+[Silverwave QuackJS fork](https://github.com/MrMinerAA/quackjs) KMP dependency. This is migration
 guidance, not a claim that InnerTubeX's current default dependency has migrated.
 Work in a dedicated consumer checkout; no snapshot-specific patches or vendored
 QuackJS sources are required.
@@ -28,12 +28,12 @@ Add QuackJS to `commonMain` in `build.gradle.kts`:
 ```kotlin
 kotlin {
     sourceSets.commonMain.dependencies {
-        implementation("com.github.MetrolistGroup.quackjs:quackjs:0.1.4")
+        implementation("com.github.MrMinerAA.quackjs:quackjs:<commit-sha>")
     }
 }
 ```
 
-Use this KMP module coordinate, not JitPack's `com.github.MetrolistGroup:quackjs`
+Replace `<commit-sha>` with the chosen full commit ID. Use this KMP module coordinate, not JitPack's `com.github.MrMinerAA:quackjs`
 aggregate POM, which pulls every platform at once. Android requires min SDK 23;
 Android/JVM artifacts target Java 17. Do not rely on Maven Local, `includeBuild`,
 dependency substitution or a copied `:quackjs` module for the hosted migration.
