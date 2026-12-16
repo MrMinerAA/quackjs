@@ -5,7 +5,7 @@ plugins {
     id("com.android.kotlin.multiplatform.library") version "9.4.1"
     `maven-publish`
 }
-group = "com.github.MetrolistGroup.quackjs"
+group = "com.github.MrMinerAA.quackjs"
 version = providers.gradleProperty("VERSION_NAME").orElse("0.1.4").get()
 kotlin {
     android {
@@ -48,7 +48,7 @@ publishing.publications.withType<MavenPublication>().configureEach {
     pom {
         name.set("QuackJS")
         description.set("Kotlin-only YouTube player signature deciphering and n transforms")
-        url.set("https://github.com/MetrolistGroup/quackjs")
+        url.set("https://github.com/MrMinerAA/quackjs")
         licenses {
             license {
                 name.set("GNU General Public License, version 3 only")
@@ -57,8 +57,8 @@ publishing.publications.withType<MavenPublication>().configureEach {
             }
         }
         scm {
-            url.set("https://github.com/MetrolistGroup/quackjs")
-            connection.set("scm:git:https://github.com/MetrolistGroup/quackjs.git")
+            url.set("https://github.com/MrMinerAA/quackjs")
+            connection.set("scm:git:https://github.com/MrMinerAA/quackjs.git")
         }
     }
 }

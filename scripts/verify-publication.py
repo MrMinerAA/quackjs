@@ -12,13 +12,13 @@ if len(sys.argv) != 3:
     raise SystemExit("Usage: verify-publication.py <Maven-group-directory> <version>")
 root = Path(sys.argv[1])
 version = sys.argv[2]
-group = "com.github.MetrolistGroup.quackjs"
+group = "com.github.MrMinerAA.quackjs"
 modules = ["quackjs", "quackjs-jvm", "quackjs-android", "quackjs-iosarm64", "quackjs-iossimulatorarm64", "quackjs-linuxx64"]
 for module in modules:
     metadata = root / module / version / f"{module}-{version}.module"
     data = json.loads(metadata.read_text())
     # JitPack rewrites the owning component to its aggregate group, but keeps target links in the KMP group.
-    assert data["component"]["group"] in (group, "com.github.MetrolistGroup"), data["component"]
+    assert data["component"]["group"] in (group, "com.github.MrMinerAA"), data["component"]
     assert data["component"]["module"] == "quackjs", data["component"]
     if module != "quackjs":
         owner = metadata.parent / data["component"]["url"]
